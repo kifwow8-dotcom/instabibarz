@@ -12,6 +12,16 @@ export default function Chat() {
   const { data: friends = [], isLoading: friendsLoading } = useFriends(userId);
   
   const [activeFriend, setActiveFriend] = useState<User | null>(null);
+  const [showMobileChat, setShowMobileChat] = useState(false);
+
+  const handleSelectFriend = (friend: User) => {
+    setActiveFriend(friend);
+    setShowMobileChat(true);
+  };
+
+  const handleBackToSidebar = () => {
+    setShowMobileChat(false);
+  };
 
   if (!isReady || userLoading) {
     return (
@@ -28,17 +38,22 @@ export default function Chat() {
       {/* Background colored bar like real whatsapp desktop */}
       <div className="absolute top-0 left-0 w-full h-32 bg-[#00a884] -z-10 hidden xl:block" />
       
-      <Sidebar 
-        currentUser={currentUser || null} 
-        friends={friends} 
-        activeFriendId={activeFriend?.id || null}
-        onSelectFriend={setActiveFriend}
-      />
+      <div className={`flex-shrink-0 w-full md:w-[380px] lg:w-[420px] ${showMobileChat ? 'hidden md:flex' : 'flex'}`}>
+        <Sidebar 
+          currentUser={currentUser || null} 
+          friends={friends} 
+          activeFriendId={activeFriend?.id || null}
+          onSelectFriend={handleSelectFriend}
+        />
+      </div>
       
-      <ChatArea 
-        currentUser={currentUser || null}
-        activeFriend={activeFriend}
-      />
+      <div className={`flex-1 flex-col h-full ${showMobileChat ? 'flex' : 'hidden md:flex'}`}>
+        <ChatArea 
+          currentUser={currentUser || null}
+          activeFriend={activeFriend}
+          onBack={handleBackToSidebar}
+        />
+      </div>
     </div>
   );
 }

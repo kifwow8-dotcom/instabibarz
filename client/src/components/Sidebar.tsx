@@ -56,7 +56,7 @@ export function Sidebar({ currentUser, friends, activeFriendId, onSelectFriend }
   };
 
   return (
-    <div className="w-full md:w-[380px] lg:w-[420px] flex flex-col bg-white border-l border-gray-200 h-full flex-shrink-0">
+    <div className="w-full flex flex-col bg-white border-l border-gray-200 h-full flex-shrink-0">
       {/* Header */}
       <div className="h-16 bg-[#f0f2f5] flex items-center justify-between px-4 py-2 border-b border-gray-200">
         <button 

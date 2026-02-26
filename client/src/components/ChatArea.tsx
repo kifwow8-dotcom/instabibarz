@@ -2,16 +2,17 @@ import React, { useState, useEffect, useRef } from 'react';
 import { User } from '@shared/schema';
 import { useMessages, useSendMessage } from '@/hooks/use-users'; // Assuming hooks are in their respective files. Actually I exported them from use-messages
 import { useMessages as useMsgs, useSendMessage as useSendMsg } from '@/hooks/use-messages';
-import { Send, Smile, Paperclip, MoreVertical } from 'lucide-react';
+import { Send, Smile, Paperclip, MoreVertical, ArrowRight } from 'lucide-react';
 import { format } from 'date-fns';
 import { motion } from 'framer-motion';
 
 interface ChatAreaProps {
   currentUser: User | null;
   activeFriend: User | null;
+  onBack?: () => void;
 }
 
-export function ChatArea({ currentUser, activeFriend }: ChatAreaProps) {
+export function ChatArea({ currentUser, activeFriend, onBack }: ChatAreaProps) {
   const [content, setContent] = useState('');
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -77,8 +78,16 @@ export function ChatArea({ currentUser, activeFriend }: ChatAreaProps) {
   return (
     <div className="flex-1 flex flex-col bg-chat-pattern relative">
       {/* Header */}
-      <div className="h-16 bg-[#f0f2f5] flex items-center justify-between px-4 py-2 border-b border-gray-200 z-10 shadow-sm">
-        <div className="flex items-center gap-3">
+      <div className="h-16 bg-[#f0f2f5] flex items-center justify-between px-2 sm:px-4 py-2 border-b border-gray-200 z-10 shadow-sm">
+        <div className="flex items-center gap-2 sm:gap-3">
+          {onBack && (
+            <button 
+              onClick={onBack}
+              className="p-2 hover:bg-gray-200 rounded-full md:hidden transition-colors"
+            >
+              <ArrowRight className="w-6 h-6 text-gray-600" />
+            </button>
+          )}
           <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-400 flex items-center justify-center text-white font-bold text-lg shadow-sm">
             {activeFriend.name.charAt(0).toUpperCase()}
           </div>
